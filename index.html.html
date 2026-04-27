@@ -1,0 +1,235 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.container { padding: 1rem 0; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.filter-btn { background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 6px 14px; font-size: 13px; cursor: pointer; color: var(--color-text-secondary); transition: all 0.15s; }
+.filter-btn.active, .filter-btn:hover { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-primary); }
+.segment-block { margin-bottom: 2rem; }
+.seg-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.seg-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+.seg-badge.fidelizado { background: #EEEDFE; color: #3C3489; }
+.seg-badge.consolidado { background: #E6F1FB; color: #0C447C; }
+.seg-badge.ativacao { background: #FAEEDA; color: #633806; }
+.seg-badge.novo { background: #EAF3DE; color: #27500A; }
+.seg-badge.alto-valor { background: #FAECE7; color: #712B13; }
+.seg-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.seg-subtitle { font-size: 12px; color: var(--color-text-secondary); }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.card-label { font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.card-section { margin-bottom: 12px; }
+.card-section:last-child { margin-bottom: 0; }
+.card-content { font-size: 13px; color: var(--color-text-primary); line-height: 1.6; }
+.card-content strong { font-weight: 500; }
+.tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin: 2px 2px 0 0; }
+.tag.tel { background: #E1F5EE; color: #085041; }
+.tag.wp { background: #EAF3DE; color: #27500A; }
+.tag.email { background: #E6F1FB; color: #0C447C; }
+.channel-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.example-box { background: var(--color-background-secondary); border-left: 2.5px solid var(--color-border-secondary); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 10px 12px; margin-top: 8px; font-size: 12.5px; color: var(--color-text-secondary); line-height: 1.65; font-style: italic; }
+.hidden { display: none; }
+.metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 1.5rem; }
+.metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; text-align: center; }
+.metric-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.metric-lbl { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+</style>
+
+<div class="container">
+<h2 class="sr-only">Tabela de Scripts e Abordagens Comerciais BRProbe por Segmento de Cliente</h2>
+
+<div class="metrics-row">
+  <div class="metric"><div class="metric-val">275</div><div class="metric-lbl">Clientes a reativar</div></div>
+  <div class="metric"><div class="metric-val">17,2%</div><div class="metric-lbl">Taxa de recompra atual</div></div>
+  <div class="metric"><div class="metric-val">R$ 1M+</div><div class="metric-lbl">Potencial top 6 inativos</div></div>
+  <div class="metric"><div class="metric-val">4 perfis</div><div class="metric-lbl">Segmentos de abordagem</div></div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" onclick="filterAll(this)">Todos os perfis</button>
+  <button class="filter-btn" onclick="filterSeg(this,'fidelizado')">Fidelizado</button>
+  <button class="filter-btn" onclick="filterSeg(this,'consolidado')">Consolidado</button>
+  <button class="filter-btn" onclick="filterSeg(this,'ativacao')">Em ativação</button>
+  <button class="filter-btn" onclick="filterSeg(this,'novo')">Novo cliente</button>
+</div>
+
+<div id="all-segments">
+
+<div class="segment-block" data-seg="fidelizado">
+  <div class="seg-header">
+    <span class="seg-badge fidelizado">Fidelizado</span>
+    <div>
+      <div class="seg-title">Clientes de alta frequência — 5+ compras em 2025</div>
+      <div class="seg-subtitle">Ex: Centro de Imagem Diagnósticos (R$ 487k), TKS Hospitalares (R$ 368k), Medical Center Diagnose (R$ 157k)</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-section">
+        <div class="card-label">Abertura — Tom</div>
+        <div class="card-content">Tratamento de parceiro estratégico, não de fornecedor. Reconheça o histórico, valorize a relação e sinalize exclusividade. Não abra com promoção.</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Canal recomendado</div>
+        <div class="channel-row"><span class="tag tel">Ligação direta</span><span class="tag wp">WhatsApp personalizado</span></div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Script de abertura — Ligação</div>
+        <div class="example-box">"Bom dia, [Nome]! Aqui é [Consultor] da BRProbe. Antes de qualquer coisa, queria agradecer a parceria de vocês em 2025 — vocês foram um dos nossos clientes mais relevantes do ano. Estou ligando porque tenho uma novidade que acho que faz sentido pra realidade de vocês antes de abrir para outros clientes. Você tem uns 5 minutinhos agora?"</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-section">
+        <div class="card-label">Gatilho de urgência</div>
+        <div class="card-content">Mencione que 2026 está avançando e que clientes que consolidaram relacionamento em 2025 estão tendo acesso antecipado a condições especiais de serviço.</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Argumento principal</div>
+        <div class="card-content"><strong>Continuidade de qualidade:</strong> "A gente já conhece o parque de equipamentos de vocês. Isso agiliza o diagnóstico, reduz tempo de máquina parada e custo total."</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Script WhatsApp</div>
+        <div class="example-box">"Olá, [Nome]! [Consultor] da BRProbe. Acompanho o histórico de vocês e percebi que ainda não iniciamos nada em 2026. Quero entender se há algo que possamos adiantar — manutenção preventiva, reposição de peça, ou alguma avaliação que ficou pendente. Quando é um bom momento para conversarmos?"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="segment-block" data-seg="consolidado">
+  <div class="seg-header">
+    <span class="seg-badge consolidado">Consolidado</span>
+    <div>
+      <div class="seg-title">Clientes com 4 compras em 2025</div>
+      <div class="seg-subtitle">Ex: Santa Casa Maceió, Assoc. Plano de Saúde Santa Casa, Hospital São João Batista, Fundação Hospitalar de Blumenau</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-section">
+        <div class="card-label">Abertura — Tom</div>
+        <div class="card-content">Tom de acompanhamento proativo. Mostre que você monitorou a conta e está presente. Evite abordagem genérica — cite dado real do histórico deles.</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Canal recomendado</div>
+        <div class="channel-row"><span class="tag tel">Ligação</span><span class="tag wp">WhatsApp</span><span class="tag email">E-mail personalizado</span></div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Script de abertura — Ligação</div>
+        <div class="example-box">"Bom dia, [Nome]! Aqui é [Consultor] da BRProbe. Acompanhei o histórico de vocês e vi que em 2025 fizemos quatro atendimentos juntos. Em 2026 ainda não tivemos nenhuma movimentação, e queria entender se há alguma demanda que posso ajudar a priorizar — seja manutenção, diagnóstico de equipamento ou aquisição de peça."</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-section">
+        <div class="card-label">Gatilho de urgência</div>
+        <div class="card-content">Manutenção preventiva no primeiro semestre evita paradas no pico operacional do segundo. Use a sazonalidade como argumento técnico.</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Argumento principal</div>
+        <div class="card-content"><strong>Prevenção de custos:</strong> "Um transdutor fora de calibração compromete diagnósticos e pode gerar retrabalho. Vale a gente fazer uma revisão preventiva agora, enquanto há janela no calendário."</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Script WhatsApp</div>
+        <div class="example-box">"Olá, [Nome]! [Consultor] aqui, da BRProbe. Notei que ainda não retomamos contato em 2026 e queria checar: há alguma necessidade de manutenção ou equipamento que posso colocar em agenda essa semana? Estou à disposição!"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="segment-block" data-seg="ativacao">
+  <div class="seg-header">
+    <span class="seg-badge ativacao">Em ativação</span>
+    <div>
+      <div class="seg-title">Clientes com 2 compras em 2025</div>
+      <div class="seg-subtitle">Ex: Exata Soluções (R$ 120k), Fleury S.A. (múltiplos CNPJs), Unimed João Pessoa, URC Criciúma, Municípios e fundações hospitalares</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-section">
+        <div class="card-label">Abertura — Tom</div>
+        <div class="card-content">Tom consultivo. Reforce o que foi resolvido antes, pergunte sobre a evolução e ofereça próximo passo natural. Não force venda — identifique demanda latente.</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Canal recomendado</div>
+        <div class="channel-row"><span class="tag wp">WhatsApp</span><span class="tag tel">Ligação</span></div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Script de abertura — WhatsApp</div>
+        <div class="example-box">"Olá, [Nome]! Aqui é [Consultor], da BRProbe. Passando para saber como está funcionando o equipamento após nosso último atendimento. Tudo certo por aí? Se tiver qualquer necessidade de ajuste, revisão ou nova peça, pode me chamar que verifico a melhor solução!"</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-section">
+        <div class="card-label">Gatilho de retomada</div>
+        <div class="card-content">Para clientes 100% serviço (como Fleury, Unimed, Municípios): ofereça revisão técnica com laudo. Gera valor percebido antes de qualquer proposta comercial.</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Argumento principal</div>
+        <div class="card-content"><strong>Continuidade e proximidade:</strong> "Já temos histórico do parque de vocês, o que agiliza qualquer atendimento. Posso verificar se há algo que valha antecipar antes de virar urgência."</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Script — Ligação</div>
+        <div class="example-box">"Bom dia, [Nome]! [Consultor] da BRProbe. Fizemos dois atendimentos juntos no ano passado e queria saber se está tudo funcionando bem. Quero entender se há alguma demanda nova para 2026 — seja para o mesmo equipamento ou para outros que vocês têm em operação."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="segment-block" data-seg="novo">
+  <div class="seg-header">
+    <span class="seg-badge novo">Novo cliente</span>
+    <div>
+      <div class="seg-title">Clientes com 1 compra em 2025 — alta prioridade para 2ª conversão</div>
+      <div class="seg-subtitle">Ex: Fundação Amaral Carvalho, Clínica Femina, Instituto Social Mais Saúde, Bringel Medical, SPDM, Hapvida, Unimeds</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-section">
+        <div class="card-label">Abertura — Tom</div>
+        <div class="card-content">Tom de acompanhamento pós-venda genuíno. A segunda compra é a mais difícil — vem da satisfação com a primeira. Comece verificando a experiência, não vendendo.</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Canal recomendado</div>
+        <div class="channel-row"><span class="tag wp">WhatsApp</span><span class="tag email">E-mail</span><span class="tag tel">Ligação (se ticket alto)</span></div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Script de abertura — WhatsApp</div>
+        <div class="example-box">"Olá, [Nome]! Aqui é [Consultor] da BRProbe. No ano passado atendemos vocês pela primeira vez e queria saber: ficaram satisfeitos com o resultado? Estou passando para entender se há algo que possamos aprimorar ou se surgiu alguma nova necessidade que posso ajudar a resolver."</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-section">
+        <div class="card-label">Gatilho de 2ª compra</div>
+        <div class="card-content">Para clientes que compraram apenas peças: apresente serviço de manutenção preventiva. Para clientes apenas de serviço: ofereça portfólio de peças com condição de primeiro pedido.</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Argumento principal</div>
+        <div class="card-content"><strong>Referência nacional + portfólio exclusivo:</strong> "A BRProbe é a única fábrica brasileira de transdutores, com mais de 400 modelos. Isso garante disponibilidade, prazo e preço que importador não consegue oferecer."</div>
+      </div>
+      <div class="card-section">
+        <div class="card-label">Script — Ligação (ticket alto)</div>
+        <div class="example-box">"Bom dia, [Nome]! [Consultor] da BRProbe. Ano passado realizamos o primeiro atendimento de vocês conosco e queria fazer um acompanhamento. Como está funcionando? Tenho algumas opções que podem ser interessantes para continuar protegendo os equipamentos de vocês — posso explicar em 5 minutos?"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+function filterAll(btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.segment-block').forEach(b => b.classList.remove('hidden'));
+}
+function filterSeg(btn, seg) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.segment-block').forEach(b => {
+    b.classList.toggle('hidden', b.dataset.seg !== seg);
+  });
+}
+</script>
